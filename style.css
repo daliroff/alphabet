@@ -1,0 +1,1221 @@
+/* ========================================
+   Quran Arabic Course - Main Stylesheet
+   Islamic Design System
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Raleway:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+
+/* CSS Variables - Islamic Color Palette */
+:root {
+  --green-dark: #1a5c38;
+  --green-mid: #2d7a50;
+  --green-light: #3d9966;
+  --gold: #c9a84c;
+  --gold-light: #e2c06e;
+  --gold-dark: #a07830;
+  --cream: #f9f4e8;
+  --cream-dark: #f0e8d0;
+  --white: #ffffff;
+  --text-dark: #1a1a1a;
+  --text-mid: #3a3a3a;
+  --text-light: #6a6a6a;
+  --shadow: rgba(0, 0, 0, 0.15);
+  --shadow-heavy: rgba(0, 0, 0, 0.3);
+  --border-radius: 12px;
+  --transition: all 0.3s ease;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Raleway', sans-serif;
+  background-color: var(--cream);
+  color: var(--text-dark);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Arabic Text Styles */
+.arabic {
+  font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+  direction: rtl;
+  text-align: right;
+  line-height: 2;
+}
+
+.arabic-xl {
+  font-size: 3.5rem;
+  font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+  direction: rtl;
+  text-align: right;
+  line-height: 2.2;
+  color: var(--green-dark);
+}
+
+.arabic-lg {
+  font-size: 2.5rem;
+  font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+  direction: rtl;
+  text-align: right;
+  line-height: 2.2;
+  color: var(--green-dark);
+}
+
+.arabic-md {
+  font-size: 2rem;
+  font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+  direction: rtl;
+  text-align: right;
+  line-height: 2;
+  color: var(--green-dark);
+}
+
+.arabic-sm {
+  font-size: 1.4rem;
+  font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+  direction: rtl;
+  color: var(--green-dark);
+}
+
+/* ========================================
+   HEADER STYLES
+   ======================================== */
+
+.site-header {
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+  color: var(--white);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(201, 168, 76, 0.1) 0%, transparent 60%),
+    radial-gradient(circle at 80% 50%, rgba(201, 168, 76, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.header-pattern {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.header-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.header-arabic-title {
+  font-family: 'Amiri', serif;
+  font-size: 2.8rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  direction: rtl;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  letter-spacing: 0.05em;
+}
+
+.header-title-uz {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+  letter-spacing: -0.02em;
+}
+
+.header-title-ru {
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 1.5rem;
+}
+
+.header-subtitle {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.85);
+  max-width: 600px;
+  margin: 0 auto 1rem;
+}
+
+.header-subtitle-ru {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.65);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.gold-divider {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.5rem auto;
+  border-radius: 2px;
+}
+
+/* ========================================
+   NAVIGATION
+   ======================================== */
+
+.lesson-nav {
+  background: var(--green-dark);
+  padding: 0.8rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px var(--shadow-heavy);
+}
+
+.lesson-nav a {
+  color: var(--gold-light);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  border-radius: 20px;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lesson-nav a:hover {
+  background: var(--gold);
+  color: var(--green-dark);
+  border-color: var(--gold);
+}
+
+.lesson-nav .nav-title {
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.lesson-nav .nav-title span {
+  color: var(--gold-light);
+}
+
+/* ========================================
+   MAIN CONTENT AREA
+   ======================================== */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.section {
+  margin-bottom: 3rem;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--green-dark);
+  margin-bottom: 0.5rem;
+  position: relative;
+  padding-bottom: 0.8rem;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.section-title-ru {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--text-light);
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+/* ========================================
+   LESSON CARDS (index page)
+   ======================================== */
+
+.lessons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.lesson-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 1.8rem;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 15px var(--shadow);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.lesson-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: var(--gold);
+  border-radius: var(--border-radius) 0 0 var(--border-radius);
+}
+
+.lesson-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px var(--shadow-heavy);
+  border-color: var(--gold);
+}
+
+.lesson-card.completed {
+  border-color: var(--green-light);
+}
+
+.lesson-card.completed::before {
+  background: var(--green-light);
+}
+
+.card-number {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.card-title-uz {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 0.2rem;
+}
+
+.card-title-ru {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--text-light);
+  margin-bottom: 1rem;
+}
+
+.card-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 2rem;
+  color: var(--gold-dark);
+  direction: rtl;
+  text-align: right;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cream-dark);
+}
+
+.card-desc {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+}
+
+.completed-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--green-light);
+  color: white;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.lesson-card.completed .completed-badge {
+  display: flex;
+}
+
+/* ========================================
+   LESSON PAGE STYLES
+   ======================================== */
+
+.lesson-hero {
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+  color: white;
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.lesson-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.lesson-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.lesson-number {
+  display: inline-block;
+  background: rgba(201, 168, 76, 0.2);
+  color: var(--gold-light);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  padding: 0.3rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.lesson-title-uz {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+}
+
+.lesson-title-ru {
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 1.5rem;
+}
+
+.lesson-hero-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 3rem;
+  color: var(--gold-light);
+  direction: rtl;
+  margin-top: 1rem;
+}
+
+/* ========================================
+   CONTENT BOXES
+   ======================================== */
+
+.content-box {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 15px var(--shadow);
+  border: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+.content-box-gold {
+  background: linear-gradient(135deg, #fffdf5 0%, #fef9ea 100%);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-left: 4px solid var(--gold);
+}
+
+.content-box-green {
+  background: linear-gradient(135deg, #f0faf5 0%, #e8f7ee 100%);
+  border: 1px solid rgba(26, 92, 56, 0.2);
+  border-left: 4px solid var(--green-mid);
+}
+
+.content-box-info {
+  background: linear-gradient(135deg, #f0f8ff 0%, #e8f4fd 100%);
+  border: 1px solid rgba(52, 152, 219, 0.2);
+  border-left: 4px solid #3498db;
+}
+
+.box-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.box-title-ru {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* ========================================
+   ARABIC LETTER GRID
+   ======================================== */
+
+.letter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.letter-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 1.2rem;
+  text-align: center;
+  box-shadow: 0 3px 10px var(--shadow);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.letter-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px var(--shadow-heavy);
+  border-color: var(--gold);
+}
+
+.letter-main {
+  font-family: 'Amiri', serif;
+  font-size: 4rem;
+  color: var(--green-dark);
+  display: block;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.letter-name-ar {
+  font-family: 'Amiri', serif;
+  font-size: 1.1rem;
+  color: var(--gold-dark);
+  direction: rtl;
+}
+
+.letter-name-uz {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--green-dark);
+  margin-top: 0.3rem;
+}
+
+.letter-name-ru {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.letter-forms {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--cream-dark);
+  flex-wrap: wrap;
+}
+
+.letter-form {
+  text-align: center;
+}
+
+.letter-form .ar {
+  font-family: 'Amiri', serif;
+  font-size: 1.5rem;
+  color: var(--green-mid);
+  display: block;
+}
+
+.letter-form .label {
+  font-size: 0.65rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ========================================
+   HARAKAT / VOWEL MARKS
+   ======================================== */
+
+.harakat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.harakat-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 15px var(--shadow);
+  border-top: 4px solid var(--gold);
+  transition: var(--transition);
+}
+
+.harakat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px var(--shadow-heavy);
+}
+
+.harakat-card.fatha { border-top-color: #e74c3c; }
+.harakat-card.kasra { border-top-color: #3498db; }
+.harakat-card.damma { border-top-color: #2ecc71; }
+.harakat-card.sukun { border-top-color: #9b59b6; }
+.harakat-card.shaddah { border-top-color: #f39c12; }
+.harakat-card.tanwin-fatha { border-top-color: #e74c3c; }
+.harakat-card.tanwin-kasra { border-top-color: #3498db; }
+.harakat-card.tanwin-damma { border-top-color: #2ecc71; }
+
+.harakat-symbol {
+  font-family: 'Amiri', serif;
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--green-dark);
+  line-height: 1.4;
+  direction: rtl;
+}
+
+.harakat-name-uz {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 0.2rem;
+}
+
+.harakat-name-ru {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  font-style: italic;
+  margin-bottom: 0.8rem;
+}
+
+.harakat-sound {
+  display: inline-block;
+  background: var(--green-dark);
+  color: var(--white);
+  padding: 0.3rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.fatha .harakat-sound { background: #e74c3c; }
+.kasra .harakat-sound { background: #3498db; }
+.damma .harakat-sound { background: #2ecc71; color: var(--text-dark); }
+
+/* ========================================
+   QURAN VERSE DISPLAY
+   ======================================== */
+
+.quran-verse {
+  background: linear-gradient(135deg, #1a5c38 0%, #2d7a50 100%);
+  border-radius: var(--border-radius);
+  padding: 2.5rem;
+  margin: 1.5rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.quran-verse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c9a84c' fill-opacity='0.06'%3E%3Cpath d='M20 20.5V18H0v5h5v5H0v5h20v-9.5zm-2 4.5H9v-5h9v5zM3.9 5.2A5.1 5.1 0 0 1 9 0h11v2.8H9c-1.3 0-2.4.8-2.8 2zm0 2.8c.4 1.2 1.5 2 2.8 2h11V8H9c-1.3 0-2.4-.8-2.8-2zM40 0h-2v5h-5V0h-2v5h-5v2h5v9h2V7h5V2h2V0zM17 16h-7v2h7v-2z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.quran-verse-text {
+  font-family: 'Amiri', serif;
+  font-size: 3rem;
+  color: var(--gold-light);
+  direction: rtl;
+  text-align: center;
+  line-height: 2.2;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1rem;
+}
+
+.quran-verse-transliteration {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.85);
+  font-style: italic;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0.5rem;
+}
+
+.quran-verse-uz {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.9);
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0.3rem;
+}
+
+.quran-verse-ru {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  position: relative;
+  z-index: 1;
+  font-style: italic;
+}
+
+/* ========================================
+   WORD ANALYSIS TABLE
+   ======================================== */
+
+.word-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background: var(--white);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 4px 15px var(--shadow);
+}
+
+.word-table th {
+  background: var(--green-dark);
+  color: var(--white);
+  padding: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.word-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--cream-dark);
+  vertical-align: middle;
+}
+
+.word-table tr:last-child td {
+  border-bottom: none;
+}
+
+.word-table tr:nth-child(even) {
+  background: var(--cream);
+}
+
+.word-table tr:hover {
+  background: rgba(201, 168, 76, 0.1);
+}
+
+.word-table .arabic-cell {
+  font-family: 'Amiri', serif;
+  font-size: 2rem;
+  color: var(--green-dark);
+  direction: rtl;
+  text-align: right;
+}
+
+.word-table .transliteration {
+  font-style: italic;
+  color: var(--text-mid);
+  font-size: 0.95rem;
+}
+
+/* ========================================
+   TAJWEED RULES
+   ======================================== */
+
+.tajweed-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 1.8rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 15px var(--shadow);
+  border-left: 5px solid var(--gold);
+  transition: var(--transition);
+}
+
+.tajweed-card:hover {
+  box-shadow: 0 8px 25px var(--shadow-heavy);
+}
+
+.tajweed-card:nth-child(1) { border-left-color: #e74c3c; }
+.tajweed-card:nth-child(2) { border-left-color: #3498db; }
+.tajweed-card:nth-child(3) { border-left-color: #2ecc71; }
+.tajweed-card:nth-child(4) { border-left-color: #9b59b6; }
+.tajweed-card:nth-child(5) { border-left-color: #f39c12; }
+
+.tajweed-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--green-dark);
+  margin-bottom: 0.2rem;
+}
+
+.tajweed-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 1.8rem;
+  color: var(--gold-dark);
+  direction: rtl;
+  float: right;
+  margin-left: 1rem;
+}
+
+.tajweed-desc-uz {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  margin: 0.5rem 0;
+}
+
+.tajweed-desc-ru {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.tajweed-example {
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.tajweed-example-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+/* ========================================
+   QUIZ STYLES
+   ======================================== */
+
+.quiz-container {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  box-shadow: 0 4px 15px var(--shadow);
+}
+
+.quiz-question {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: var(--cream);
+  border-radius: 10px;
+  border-left: 4px solid var(--gold);
+}
+
+.quiz-question-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--green-dark);
+  margin-bottom: 1rem;
+}
+
+.quiz-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 3rem;
+  color: var(--green-dark);
+  direction: rtl;
+  text-align: center;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.quiz-option {
+  padding: 0.8rem 1.2rem;
+  background: var(--white);
+  border: 2px solid rgba(201, 168, 76, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: var(--transition);
+  color: var(--text-dark);
+}
+
+.quiz-option:hover {
+  border-color: var(--gold);
+  background: rgba(201, 168, 76, 0.1);
+}
+
+.quiz-option.correct {
+  background: rgba(46, 204, 113, 0.15);
+  border-color: #2ecc71;
+  color: #1a7a4a;
+}
+
+.quiz-option.wrong {
+  background: rgba(231, 76, 60, 0.15);
+  border-color: #e74c3c;
+  color: #922b21;
+}
+
+.quiz-submit {
+  background: var(--green-dark);
+  color: var(--white);
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 1.5rem;
+  font-family: 'Raleway', sans-serif;
+}
+
+.quiz-submit:hover {
+  background: var(--green-mid);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(26, 92, 56, 0.4);
+}
+
+.quiz-result {
+  text-align: center;
+  padding: 2rem;
+  display: none;
+}
+
+.quiz-score {
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--green-dark);
+}
+
+.quiz-score-label {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  margin-bottom: 1rem;
+}
+
+/* ========================================
+   PROGRESS TRACKER
+   ======================================== */
+
+.progress-bar {
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  height: 6px;
+  margin-top: 1.5rem;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.progress-text {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.7);
+  margin-top: 0.4rem;
+  text-align: right;
+}
+
+/* ========================================
+   BADGES & LABELS
+   ======================================== */
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 15px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.badge-gold {
+  background: rgba(201, 168, 76, 0.15);
+  color: var(--gold-dark);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+}
+
+.badge-green {
+  background: rgba(26, 92, 56, 0.1);
+  color: var(--green-dark);
+  border: 1px solid rgba(26, 92, 56, 0.3);
+}
+
+/* Color-coded vowels */
+.fatha-color { color: #e74c3c; }
+.kasra-color { color: #3498db; }
+.damma-color { color: #2ecc71; }
+.sukun-color { color: #9b59b6; }
+.shaddah-color { color: #f39c12; }
+.tanwin-color { color: #16a085; }
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.site-footer {
+  background: var(--green-dark);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 2rem;
+  margin-top: 4rem;
+  font-size: 0.88rem;
+}
+
+.site-footer .footer-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 1.8rem;
+  color: var(--gold-light);
+  direction: rtl;
+  margin-bottom: 0.5rem;
+}
+
+.site-footer a {
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+/* ========================================
+   UTILITIES
+   ======================================== */
+
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-gold { color: var(--gold); }
+.text-green { color: var(--green-dark); }
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+
+.bilingual-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.lang-uz {
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.lang-ru {
+  font-size: 0.9em;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+.tip-box {
+  background: linear-gradient(135deg, #fff9e6 0%, #fff3d0 100%);
+  border: 1px solid var(--gold);
+  border-radius: var(--border-radius);
+  padding: 1.2rem 1.5rem;
+  margin: 1rem 0;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.tip-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.tip-content strong {
+  color: var(--gold-dark);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.tip-content p {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  margin: 0;
+}
+
+/* Pronunciation Guide */
+.phonetic {
+  display: inline-block;
+  background: var(--cream-dark);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--text-mid);
+}
+
+/* Two-column layout for bilingual content */
+.bilingual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+
+.bilingual-col h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.bilingual-col.uz h4 { color: var(--green-dark); }
+.bilingual-col.ru h4 { color: #2980b9; }
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+  .header-arabic-title { font-size: 2rem; }
+  .header-title-uz { font-size: 1.6rem; }
+  .header-title-ru { font-size: 1rem; }
+
+  .lessons-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .letter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .harakat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-title-uz { font-size: 1.8rem; }
+  .arabic-xl { font-size: 2.5rem; }
+  .arabic-lg { font-size: 2rem; }
+  .quran-verse-text { font-size: 2rem; }
+
+  .quiz-options { grid-template-columns: 1fr; }
+
+  .lesson-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .bilingual-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .container { padding: 1rem; }
+
+  .word-table { font-size: 0.85rem; }
+  .word-table .arabic-cell { font-size: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+  .letter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .letter-main { font-size: 3rem; }
+  .lesson-hero { padding: 2rem 1rem; }
+  .quran-verse { padding: 1.5rem 1rem; }
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(201, 168, 76, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.fade-in-up:nth-child(1) { animation-delay: 0.1s; }
+.fade-in-up:nth-child(2) { animation-delay: 0.2s; }
+.fade-in-up:nth-child(3) { animation-delay: 0.3s; }
+.fade-in-up:nth-child(4) { animation-delay: 0.4s; }
+.fade-in-up:nth-child(5) { animation-delay: 0.5s; }
+
+/* Staggered grid animations */
+.lessons-grid .lesson-card {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.lessons-grid .lesson-card:nth-child(1) { animation-delay: 0.05s; }
+.lessons-grid .lesson-card:nth-child(2) { animation-delay: 0.1s; }
+.lessons-grid .lesson-card:nth-child(3) { animation-delay: 0.15s; }
+.lessons-grid .lesson-card:nth-child(4) { animation-delay: 0.2s; }
+.lessons-grid .lesson-card:nth-child(5) { animation-delay: 0.25s; }
+.lessons-grid .lesson-card:nth-child(6) { animation-delay: 0.3s; }
+.lessons-grid .lesson-card:nth-child(7) { animation-delay: 0.35s; }
+.lessons-grid .lesson-card:nth-child(8) { animation-delay: 0.4s; }
+.lessons-grid .lesson-card:nth-child(9) { animation-delay: 0.45s; }
+.lessons-grid .lesson-card:nth-child(10) { animation-delay: 0.5s; }
+
+/* Print styles */
+@media print {
+  .lesson-nav, .site-footer { display: none; }
+  .content-box { box-shadow: none; border: 1px solid #ccc; }
+}

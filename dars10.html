@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dars 10 — Amaliyot va Takrorlash | Практика и повторение</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Raleway:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    .quiz-section { margin-bottom: 3rem; }
+    .q-num { font-size: 0.8rem; font-weight: 700; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .option-btn {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      background: var(--white);
+      border: 2px solid rgba(201, 168, 76, 0.3);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-align: left;
+      transition: all 0.25s ease;
+      color: var(--text-dark);
+      font-family: 'Raleway', sans-serif;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--gold); background: rgba(201,168,76,0.07); }
+    .option-btn.correct { background: rgba(46,204,113,0.12); border-color: #2ecc71; color: #1a6b3a; font-weight: 700; }
+    .option-btn.wrong { background: rgba(231,76,60,0.12); border-color: #e74c3c; color: #8b1a1a; }
+    .option-btn:disabled { cursor: default; }
+    .feedback { font-size: 0.85rem; padding: 0.5rem 0.8rem; border-radius: 6px; margin-top: 0.5rem; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: rgba(46,204,113,0.1); color: #1a6b3a; border: 1px solid #2ecc71; }
+    .feedback.bad { background: rgba(231,76,60,0.1); color: #8b1a1a; border: 1px solid #e74c3c; }
+    .quiz-score-display { text-align: center; padding: 3rem; background: linear-gradient(135deg, var(--green-dark), var(--green-mid)); border-radius: var(--border-radius); color: white; display: none; }
+    .score-big { font-size: 5rem; font-weight: 800; color: var(--gold-light); }
+    .writing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+    .writing-card { background: var(--white); border-radius: 10px; padding: 1.2rem; text-align: center; box-shadow: 0 3px 10px var(--shadow); border: 1px solid rgba(201,168,76,0.2); }
+    .writing-card .ar { font-family: 'Amiri', serif; font-size: 3rem; color: var(--green-dark); display: block; direction: rtl; margin-bottom: 0.5rem; }
+    .dotted-line { border-bottom: 2px dashed rgba(201,168,76,0.4); margin: 0.5rem 0; height: 2rem; }
+    .mistake-item { padding: 1rem; background: var(--white); border-radius: 10px; margin-bottom: 0.8rem; border-left: 4px solid #e74c3c; box-shadow: 0 2px 8px var(--shadow); }
+    .mistake-item .wrong-way { color: #e74c3c; font-weight: 600; }
+    .mistake-item .right-way { color: #27ae60; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<nav class="lesson-nav">
+  <a href="dars9.html">&#8592; Dars 9</a>
+  <div class="nav-title">Dars <span>10</span> / 10</div>
+  <a href="index.html">Bosh sahifa &#8592;</a>
+</nav>
+
+<header class="lesson-hero">
+  <div class="lesson-hero-inner">
+    <div class="lesson-number">DARS 10 · УРОК 10 — YAKUNIY</div>
+    <h1 class="lesson-title-uz">Amaliyot va Takrorlash</h1>
+    <p class="lesson-title-ru">Практика и повторение</p>
+    <div class="lesson-hero-arabic" dir="rtl">مُرَاجَعَة وَتَدۡرِيب</div>
+    <div class="progress-bar" style="max-width: 400px; margin: 1.5rem auto 0;">
+      <div class="progress-fill" style="width: 100%"></div>
+    </div>
+    <p class="progress-text" style="color: var(--gold-light);">100% — Tabriklaymiz! Поздравляем! 🎉</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- INTRO -->
+  <div class="section">
+    <div class="content-box content-box-gold">
+      <h2 class="box-title">🏆 Kursni tugatdingiz! / Вы завершили курс!</h2>
+      <div class="bilingual-grid">
+        <div class="bilingual-col uz">
+          <h4>O'ZBEK TILIDA</h4>
+          <p>Siz 10 ta darsni muvaffaqiyatli o'tdingiz. Bu so'nggi darsda bilimingizni test orqali tekshirasiz, yozish mashqlari bajarasiz va kelgusi o'qish uchun maslahatlar olasiz.</p>
+        </div>
+        <div class="bilingual-col ru">
+          <h4>НА РУССКОМ ЯЗЫКЕ</h4>
+          <p>Вы успешно прошли 10 уроков. В этом последнем уроке вы проверите свои знания с помощью теста, выполните упражнения по письму и получите советы для дальнейшего обучения.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section quiz-section">
+    <h2 class="section-title">Test / Тест</h2>
+    <p class="section-title-ru">10 ta savol — 10 вопросов</p>
+
+    <div class="quiz-container" id="quiz-container">
+
+      <!-- Q1 -->
+      <div class="quiz-question" id="q1">
+        <div class="q-num">Savol 1 / Вопрос 1</div>
+        <div class="quiz-question-text">Quyidagi harf nima? / Какая это буква?</div>
+        <div class="quiz-arabic" dir="rtl">ص</div>
+        <div>
+          <button class="option-btn" onclick="answer(1,'A','B')">A) Sin (س)</button>
+          <button class="option-btn" onclick="answer(1,'B','B')">B) Sod (ص) ✓</button>
+          <button class="option-btn" onclick="answer(1,'C','B')">C) Shin (ش)</button>
+          <button class="option-btn" onclick="answer(1,'D','B')">D) Dod (ض)</button>
+        </div>
+        <div class="feedback" id="fb1"></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="quiz-question" id="q2">
+        <div class="q-num">Savol 2 / Вопрос 2</div>
+        <div class="quiz-question-text">بَ so'zini qanday o'qiymiz? / Как читается بَ?</div>
+        <div class="quiz-arabic" dir="rtl">بَ</div>
+        <div>
+          <button class="option-btn" onclick="answer(2,'A','A')">A) "ba" — Fatha ✓</button>
+          <button class="option-btn" onclick="answer(2,'B','A')">B) "bi" — Kasra</button>
+          <button class="option-btn" onclick="answer(2,'C','A')">C) "bu" — Damma</button>
+          <button class="option-btn" onclick="answer(2,'D','A')">D) "b" — Sukun</button>
+        </div>
+        <div class="feedback" id="fb2"></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="quiz-question" id="q3">
+        <div class="q-num">Savol 3 / Вопрос 3</div>
+        <div class="quiz-question-text">Tanvin qanday tovush beradi? / Какой звук даёт танвин?</div>
+        <div>
+          <button class="option-btn" onclick="answer(3,'A','B')">A) Faqat "a, i, u" tovushi beradi</button>
+          <button class="option-btn" onclick="answer(3,'B','B')">B) Oxiriga "n" tovushi qo'shiladi ✓</button>
+          <button class="option-btn" onclick="answer(3,'C','B')">C) Harf o'qilmaydi</button>
+          <button class="option-btn" onclick="answer(3,'D','B')">D) Harf ikki marta o'qiladi</button>
+        </div>
+        <div class="feedback" id="fb3"></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="quiz-question" id="q4">
+        <div class="q-num">Savol 4 / Вопрос 4</div>
+        <div class="quiz-question-text">Shaddah nima? / Что такое шаддах?</div>
+        <div class="quiz-arabic" dir="rtl">بّ</div>
+        <div>
+          <button class="option-btn" onclick="answer(4,'A','C')">A) Unlisiz harf belgisi</button>
+          <button class="option-btn" onclick="answer(4,'B','C')">B) Uzun unli belgisi</button>
+          <button class="option-btn" onclick="answer(4,'C','C')">C) Harf ikki marta o'qiladi ✓</button>
+          <button class="option-btn" onclick="answer(4,'D','C')">D) Harf yashirinadi</button>
+        </div>
+        <div class="feedback" id="fb4"></div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="quiz-question" id="q5">
+        <div class="q-num">Savol 5 / Вопрос 5</div>
+        <div class="quiz-question-text">Fatha + Alif qanday tovush beradi? / Какой звук дают фатха + алиф?</div>
+        <div class="quiz-arabic" dir="rtl">بَا</div>
+        <div>
+          <button class="option-btn" onclick="answer(5,'A','D')">A) "bi" — qisqa i</button>
+          <button class="option-btn" onclick="answer(5,'B','D')">B) "ba" — qisqa a</button>
+          <button class="option-btn" onclick="answer(5,'C','D')">C) "buu" — uzun u</button>
+          <button class="option-btn" onclick="answer(5,'D','D')">D) "baa" — uzun a ✓</button>
+        </div>
+        <div class="feedback" id="fb5"></div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="quiz-question" id="q6">
+        <div class="q-num">Savol 6 / Вопрос 6</div>
+        <div class="quiz-question-text">اللّٰه so'zi qanday tarjima qilinadi? / Как переводится اللّٰه?</div>
+        <div class="quiz-arabic" dir="rtl">اللّٰه</div>
+        <div>
+          <button class="option-btn" onclick="answer(6,'A','A')">A) Allah — Xudo ✓</button>
+          <button class="option-btn" onclick="answer(6,'B','A')">B) Rabb — Parvardigor</button>
+          <button class="option-btn" onclick="answer(6,'C','A')">C) Rahman — Mehribon</button>
+          <button class="option-btn" onclick="answer(6,'D','A')">D) Rahim — Rahmdil</button>
+        </div>
+        <div class="feedback" id="fb6"></div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="quiz-question" id="q7">
+        <div class="q-num">Savol 7 / Вопрос 7</div>
+        <div class="quiz-question-text">Al-Fotiha nechanchi surada va nechta oyatdan iborat? / В какой суре Аль-Фатиха и сколько аятов?</div>
+        <div>
+          <button class="option-btn" onclick="answer(7,'A','C')">A) 2-sura, 6 oyat</button>
+          <button class="option-btn" onclick="answer(7,'B','C')">B) 1-sura, 6 oyat</button>
+          <button class="option-btn" onclick="answer(7,'C','C')">C) 1-sura, 7 oyat ✓</button>
+          <button class="option-btn" onclick="answer(7,'D','C')">D) 2-sura, 7 oyat</button>
+        </div>
+        <div class="feedback" id="fb7"></div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="quiz-question" id="q8">
+        <div class="q-num">Savol 8 / Вопрос 8</div>
+        <div class="quiz-question-text">Idg'om qachon bo'ladi? / Когда применяется идгам?</div>
+        <div>
+          <button class="option-btn" onclick="answer(8,'A','B')">A) Nun + Ba da</button>
+          <button class="option-btn" onclick="answer(8,'B','B')">B) Nun sukun/tanvin + ي ن م و ل ر da ✓</button>
+          <button class="option-btn" onclick="answer(8,'C','B')">C) Mim shaddah da</button>
+          <button class="option-btn" onclick="answer(8,'D','B')">D) Nun + halqiy harflarda</button>
+        </div>
+        <div class="feedback" id="fb8"></div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="quiz-question" id="q9">
+        <div class="q-num">Savol 9 / Вопрос 9</div>
+        <div class="quiz-question-text">قُلۡ هُوَ اللّٰهُ اَحَدٌ — bu qaysi suraning birinchi oyati? / Это первый аят какой суры?</div>
+        <div class="quiz-arabic" dir="rtl">قُلۡ هُوَ اللّٰهُ اَحَدٌ</div>
+        <div>
+          <button class="option-btn" onclick="answer(9,'A','B')">A) Al-Fotiha (1)</button>
+          <button class="option-btn" onclick="answer(9,'B','B')">B) Al-Ixlos (112) ✓</button>
+          <button class="option-btn" onclick="answer(9,'C','B')">C) Al-Falaq (113)</button>
+          <button class="option-btn" onclick="answer(9,'D','B')">D) An-Nos (114)</button>
+        </div>
+        <div class="feedback" id="fb9"></div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="quiz-question" id="q10">
+        <div class="q-num">Savol 10 / Вопрос 10</div>
+        <div class="quiz-question-text">صِرَاطَ الۡمُسۡتَقِيۡمَ qanday tarjima qilinadi? / Как переводится صِرَاطَ الۡمُسۡتَقِيۡمَ?</div>
+        <div class="quiz-arabic" dir="rtl">الصِّرَاطَ الۡمُسۡتَقِيۡمَ</div>
+        <div>
+          <button class="option-btn" onclick="answer(10,'A','C')">A) Ikki yo'l</button>
+          <button class="option-btn" onclick="answer(10,'B','C')">B) Uzun yo'l</button>
+          <button class="option-btn" onclick="answer(10,'C','C')">C) To'g'ri yo'l ✓</button>
+          <button class="option-btn" onclick="answer(10,'D','C')">D) Birinchi yo'l</button>
+        </div>
+        <div class="feedback" id="fb10"></div>
+      </div>
+
+      <!-- Submit -->
+      <div style="text-align: center; margin-top: 2rem;">
+        <button class="quiz-submit" id="quiz-submit-btn" onclick="submitQuiz()">
+          Natijani ko'rish / Показать результат
+        </button>
+      </div>
+
+      <!-- Score display -->
+      <div class="quiz-score-display" id="quiz-score-display">
+        <div class="score-big" id="score-num">0</div>
+        <div style="font-size: 1.2rem; color: rgba(255,255,255,0.85); margin-bottom: 0.5rem;">/ 10</div>
+        <div class="quiz-score-label" id="score-label" style="color: rgba(255,255,255,0.9); font-size: 1.1rem;"></div>
+        <button onclick="retakeQuiz()" style="margin-top: 1.5rem; background: var(--gold); color: var(--green-dark); border: none; padding: 0.8rem 2rem; border-radius: 20px; font-weight: 700; cursor: pointer; font-family: 'Raleway', sans-serif; font-size: 1rem;">
+          Qayta topshirish / Пройти снова
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WRITING PRACTICE -->
+  <div class="section">
+    <h2 class="section-title">Yozish Mashqi / Упражнение по письму</h2>
+    <p class="section-title-ru">Har harfni kuzating va havoda yozing / Рассмотрите каждую букву и напишите её в воздухе</p>
+
+    <div class="writing-grid">
+      <div class="writing-card">
+        <span class="ar">ب</span>
+        <div style="font-size: 0.8rem; color: var(--text-light); margin-bottom: 0.5rem;">Ba — Ба</div>
+        <div class="dotted-line"></div>
+        <div style="font-size: 0.7rem; color: var(--text-light);">Pastdan yuqoriga, qoq o'rtada bir nuqta / Снизу вверх, одна точка снизу</div>
+      </div>
+      <div class="writing-card">
+        <span class="ar">م</span>
+        <div style="font-size: 0.8rem; color: var(--text-light); margin-bottom: 0.5rem;">Mim — Мим</div>
+        <div class="dotted-line"></div>
+        <div style="font-size: 0.7rem; color: var(--text-light);">Doira, keyin pastga / Круг, затем вниз</div>
+      </div>
+      <div class="writing-card">
+        <span class="ar">ر</span>
+        <div style="font-size: 0.8rem; color: var(--text-light); margin-bottom: 0.5rem;">Ra — Ра</div>
+        <div class="dotted-line"></div>
+        <div style="font-size: 0.7rem; color: var(--text-light);">Kichik bukilgan chiziq / Маленькая изогнутая линия</div>
+      </div>
+      <div class="writing-card">
+        <span class="ar">ل</span>
+        <div style="font-size: 0.8rem; color: var(--text-light); margin-bottom: 0.5rem;">Lam — Лям</div>
+        <div class="dotted-line"></div>
+        <div style="font-size: 0.7rem; color: var(--text-light);">Yuqoridan pastga egilgan / Сверху вниз с изгибом</div>
+      </div>
+      <div class="writing-card">
+        <span class="ar">ن</span>
+        <div style="font-size: 0.8rem; color: var(--text-light); margin-bottom: 0.5rem;">Nun — Нун</div>
+        <div class="dotted-line"></div>
+        <div style="font-size: 0.7rem; color: var(--text-light);">Yarimo'y, ichida bir nuqta / Полукруг, одна точка внутри</div>
+      </div>
+      <div class="writing-card">
+        <span class="ar">ه</span>
+        <div style="font-size: 0.8rem; color: var(--text-light); margin-bottom: 0.5rem;">Ha — Ха</div>
+        <div class="dotted-line"></div>
+        <div style="font-size: 0.7rem; color: var(--text-light);">Ikkita ichki doira / Двойная петля</div>
+      </div>
+    </div>
+
+    <div class="content-box content-box-gold" style="margin-top: 1.5rem;">
+      <h3 class="box-title">✍️ Yozish bo'yicha asosiy qoidalar / Основные правила письма</h3>
+      <div class="bilingual-grid">
+        <div class="bilingual-col uz">
+          <ul style="padding-left: 1.2rem; line-height: 2.2; color: var(--text-mid); font-size: 0.9rem;">
+            <li>Arab yozuvi o'ngdan chapga yoziladi</li>
+            <li>Harflar bir-biriga ulanib yoziladi</li>
+            <li>ا، د، ذ، ر، ز، و faqat oldingi harfga ulanadi</li>
+            <li>Nuqtalar juda muhim — ularsiz harflar o'zgaradi</li>
+            <li>Harakat belgilarini harf yozilgandan keyin qo'ying</li>
+          </ul>
+        </div>
+        <div class="bilingual-col ru">
+          <ul style="padding-left: 1.2rem; line-height: 2.2; color: var(--text-mid); font-size: 0.9rem;">
+            <li>Арабское письмо пишется справа налево</li>
+            <li>Буквы соединяются между собой</li>
+            <li>ا، د، ذ، ر، ز، و соединяются только с предыдущей</li>
+            <li>Точки очень важны — без них буквы меняются</li>
+            <li>Огласовки ставьте после написания буквы</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMON MISTAKES -->
+  <div class="section">
+    <h2 class="section-title">Ko'p Uchraydigan Xatolar / Распространённые ошибки</h2>
+
+    <div class="mistake-item">
+      <div class="wrong-way">❌ Xato / Ошибка: ص va س ni aralashtirib o'qish</div>
+      <div class="right-way">✓ To'g'ri / Правильно: ص = Sod (chuqur), س = Sin (oddiy)</div>
+      <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.3rem;">Sod (ص) halqning chuqur qismidan chiqadi, Sin (س) oddiy "s" tovushi. / Сад произносится из глубины горла, Син — обычный звук "с".</p>
+    </div>
+
+    <div class="mistake-item">
+      <div class="wrong-way">❌ Xato / Ошибка: Shaddahni o'tkazib yuborish</div>
+      <div class="right-way">✓ To'g'ri / Правильно: Shaddahli harfni ikki marta o'qing</div>
+      <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.3rem;">رَبِّ = "rabi" emas, "rabbi" — Ba ikki marta. / رَبِّ = не "раби", а "рабби" — Ба дважды.</p>
+    </div>
+
+    <div class="mistake-item">
+      <div class="wrong-way">❌ Xato / Ошибка: Madd (cho'ziq unlilarni) qisqa o'qish</div>
+      <div class="right-way">✓ To'g'ri / Правильно: Alif, Vav, Ya bilan cho'zing</div>
+      <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.3rem;">الرَّحمٰن = "rahman" emas, "rahmaan". / الرَّحمٰن = не "рахман", а "рахмаан".</p>
+    </div>
+
+    <div class="mistake-item">
+      <div class="wrong-way">❌ Xato / Ошибка: ع va ء (hamza) ni aralashtirib o'qish</div>
+      <div class="right-way">✓ To'g'ri / Правильно: Ayn halqdan, hamza esa labdan chiqadi</div>
+      <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.3rem;">عَ = chuqur halq tovushi, أَ = oddiy bo'g'in tovushi. / عَ = глубокий горловой, أَ = обычный гортанный.</p>
+    </div>
+
+    <div class="mistake-item">
+      <div class="wrong-way">❌ Xato / Ошибка: ق va ك ni birday o'qish</div>
+      <div class="right-way">✓ To'g'ri / Правильно: Qof (ق) chuqur, Kof (ك) oddiy</div>
+      <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.3rem;">قَ = o'zbek "q" kabi, كَ = o'zbek "k" kabi. / قَ — как узбекское "қ", كَ — как обычное "к".</p>
+    </div>
+  </div>
+
+  <!-- MEMORIZATION TIPS -->
+  <div class="section">
+    <div class="content-box content-box-green">
+      <h2 class="box-title">🧠 Yodlash Maslahatlari / Советы по запоминанию</h2>
+      <div class="bilingual-grid">
+        <div class="bilingual-col uz">
+          <h4>O'ZBEK TILIDA</h4>
+          <ol style="padding-left: 1.2rem; line-height: 2.5; color: var(--text-mid); font-size: 0.92rem;">
+            <li><strong>Har kuni 15-20 daqiqa</strong> muntazam mashq qiling</li>
+            <li>Yozish va o'qishni <strong>birgalikda</strong> mashq qiling</li>
+            <li>Bir guruh harfni to'liq o'zlashtirgandan keyin <strong>keyingisiga o'ting</strong></li>
+            <li>Qur'on audiosini tinglang va takrorlang</li>
+            <li>Oynada o'zingizga o'qib bering</li>
+            <li>Mashq kartochkalari yozing (flashcards)</li>
+            <li>Namozda o'qib, amaliyotda <strong>mustahkamlang</strong></li>
+          </ol>
+        </div>
+        <div class="bilingual-col ru">
+          <h4>НА РУССКОМ ЯЗЫКЕ</h4>
+          <ol style="padding-left: 1.2rem; line-height: 2.5; color: var(--text-mid); font-size: 0.92rem;">
+            <li>Занимайтесь <strong>регулярно по 15-20 минут</strong> каждый день</li>
+            <li>Практикуйте письмо и чтение <strong>вместе</strong></li>
+            <li>Освоив одну группу букв, <strong>переходите к следующей</strong></li>
+            <li>Слушайте аудио Корана и повторяйте</li>
+            <li>Читайте перед зеркалом</li>
+            <li>Делайте карточки для повторения (флэшкарты)</li>
+            <li>Читайте в молитве и <strong>закрепляйте на практике</strong></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FURTHER STUDY -->
+  <div class="section">
+    <h2 class="section-title">Keyingi Qadamlar / Дальнейшие шаги</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+
+      <div class="content-box" style="border-top: 4px solid var(--gold);">
+        <h3 style="color: var(--green-dark); margin-bottom: 0.8rem;">📚 Qo'shimcha Ta'lim</h3>
+        <p style="font-size: 0.9rem; color: var(--text-mid); line-height: 1.8;">
+          <strong>O'zbek tilidagi resurslar:</strong><br>
+          — Qur'on Kelajagi platformasi<br>
+          — Madrasa Nuru ilm kurslari<br>
+          — Islom akademiyasi onlayn darslari<br>
+          — YouTube: "Arab tili Qur'on uchun" kanali
+        </p>
+      </div>
+
+      <div class="content-box" style="border-top: 4px solid #3498db;">
+        <h3 style="color: var(--green-dark); margin-bottom: 0.8rem;">🎵 Audio va Qori</h3>
+        <p style="font-size: 0.9rem; color: var(--text-mid); line-height: 1.8;">
+          <strong>Mashhur Qorilar:</strong><br>
+          — Mishary Rashid Alafasy<br>
+          — Abdul Rahman Al-Sudais<br>
+          — Sa'd al-Ghamdi<br>
+          — Mahmoud Khalil al-Husary<br>
+          <em>(Quran.com — barcha qorilar)</em>
+        </p>
+      </div>
+
+      <div class="content-box" style="border-top: 4px solid #2ecc71;">
+        <h3 style="color: var(--green-dark); margin-bottom: 0.8rem;">📱 Ilovalar / Приложения</h3>
+        <p style="font-size: 0.9rem; color: var(--text-mid); line-height: 1.8;">
+          <strong>Tavsiya etiladigan ilovalar:</strong><br>
+          — Quran.com (web va ilova)<br>
+          — Tanzil.net (Qur'on matni)<br>
+          — Muslim Pro (namoz, Qur'on)<br>
+          — Duolingo Arabic (alifbo)<br>
+          — Qaloon (tajvid)
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CERTIFICATE OF COMPLETION -->
+  <div class="section">
+    <div style="background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%); border-radius: var(--border-radius); padding: 3rem 2rem; text-align: center; position: relative; overflow: hidden;">
+      <div style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg width=60 height=60 viewBox=0 0 60 60 xmlns=http://www.w3.org/2000/svg%3E%3Cg fill=none fill-rule=evenodd%3E%3Cg fill=%23c9a84c fill-opacity=0.08%3E%3Cpath d=M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z/%3E%3C/g%3E%3C/g%3E%3C/svg%3E'); pointer-events: none;"></div>
+      <div style="position: relative; z-index: 1;">
+        <div style="font-family: 'Amiri', serif; font-size: 2rem; color: var(--gold-light); margin-bottom: 0.5rem; direction: rtl;">شَهَادَة إِتۡمَام الدَّوۡرَة</div>
+        <div style="color: rgba(255,255,255,0.7); font-size: 0.85rem; margin-bottom: 1.5rem;">Kursni Tugatish Sertifikati / Сертификат о завершении курса</div>
+        <div style="width: 100px; height: 3px; background: var(--gold); margin: 0 auto 1.5rem;"></div>
+        <h2 style="color: white; font-size: 2rem; margin-bottom: 0.5rem;">Tabriklaymiz!</h2>
+        <h3 style="color: rgba(255,255,255,0.8); font-size: 1.3rem; font-weight: 400; margin-bottom: 1.5rem;">Поздравляем!</h3>
+        <p style="color: rgba(255,255,255,0.85); font-size: 1rem; max-width: 500px; margin: 0 auto 1rem;">
+          Siz "Qur'on Arab Tili Kursi"ning barcha 10 ta darsini muvaffaqiyatli yakunladingiz!
+        </p>
+        <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; max-width: 500px; margin: 0 auto 2rem; font-style: italic;">
+          Вы успешно завершили все 10 уроков курса «Арабский язык для Корана»!
+        </p>
+        <div style="font-family: 'Amiri', serif; font-size: 2.5rem; color: var(--gold-light); direction: rtl; margin: 1rem 0;">
+          جَزَاكَ اللّٰهُ خَيۡرًا
+        </div>
+        <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">Jazakallahu khayran — Alloh sizni yaxshilik bilan mukofotlasin / Да воздаст вам Аллах благом</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACK TO COURSE -->
+  <div class="section text-center">
+    <a href="index.html" style="display: inline-block; background: var(--gold); color: var(--green-dark); padding: 1rem 3rem; border-radius: 30px; text-decoration: none; font-weight: 800; font-size: 1.1rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(201,168,76,0.4);" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 25px rgba(201,168,76,0.6)'" onmouseout="this.style.transform='none'; this.style.boxShadow='0 4px 15px rgba(201,168,76,0.4)'">
+      &#8592; Bosh Sahifaga Qaytish / Вернуться на главную
+    </a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-arabic" dir="rtl">اقۡرَأۡ وَرَبُّكَ الأَكۡرَمُ</div>
+  <p>O'qi va Rabbing karamlidir — Qur'on 96:3 / Читай, ведь Господь твой щедрейший — Коран 96:3</p>
+</footer>
+
+<script>
+// Quiz logic
+var answers = {};
+var correctAnswers = {1:'B', 2:'A', 3:'B', 4:'C', 5:'D', 6:'A', 7:'C', 8:'B', 9:'B', 10:'C'};
+var feedbackText = {
+  1: { ok: "To'g'ri! Sod (ص) — chuqur \"s\" tovushi. / Верно! Сад (ص) — глубокий звук «с».", bad: "Noto'g'ri. To'g'ri javob: Sod (ص). / Неверно. Правильный ответ: Сад (ص)." },
+  2: { ok: "To'g'ri! Fatha (َ) = A tovushi. / Верно! Фатха (َ) = звук А.", bad: "Noto'g'ri. Fatha = A. / Неверно. Фатха = А." },
+  3: { ok: "To'g'ri! Tanvin oxiriga N tovushini qo'shadi. / Верно! Танвин добавляет звук Н в конец.", bad: "Noto'g'ri. Tanvin = oxiriga N. / Неверно. Танвин = Н в конце." },
+  4: { ok: "To'g'ri! Shaddah = harf 2 marta o'qiladi. / Верно! Шаддах = буква читается дважды.", bad: "Noto'g'ri. Shaddah = ikki marta. / Неверно. Шаддах = дважды." },
+  5: { ok: "To'g'ri! Fatha + Alif = uzun AA. / Верно! Фатха + Алиф = долгий АА.", bad: "Noto'g'ri. Fatha + Alif = baa (uzun). / Неверно. Фатха + Алиф = баа (длинный)." },
+  6: { ok: "To'g'ri! Allah = Xudo nomi. / Верно! Аллах = Имя Бога.", bad: "Noto'g'ri. اللّٰه = Allah. / Неверно. اللّٰه = Аллах." },
+  7: { ok: "To'g'ri! Al-Fotiha 1-sura, 7 oyat. / Верно! Аль-Фатиха — 1-я сура, 7 аятов.", bad: "Noto'g'ri. 1-sura, 7 oyat. / Неверно. 1-я сура, 7 аятов." },
+  8: { ok: "To'g'ri! Idg'om: Nun + ي ن م و ل ر. / Верно! Идгам: Нун + ي ن م و ل ر.", bad: "Noto'g'ri. Idg'om: Nun + ي ن م و ل ر. / Неверно. Идгам: Нун + ي ن م و ل ر." },
+  9: { ok: "To'g'ri! Al-Ixlos 112-sura. / Верно! Аль-Ихлас — 112-я сура.", bad: "Noto'g'ri. Bu Al-Ixlos (112). / Неверно. Это Аль-Ихлас (112)." },
+  10: { ok: "To'g'ri! Sirat al-mustaqim = To'g'ri yo'l. / Верно! Сырат аль-мустаким = Прямой путь.", bad: "Noto'g'ri. Mustaqim = to'g'ri. / Неверно. Мустаким = прямой." }
+};
+
+function answer(qNum, chosen, correct) {
+  if (answers[qNum] !== undefined) return; // already answered
+  answers[qNum] = chosen;
+  var q = document.getElementById('q' + qNum);
+  var btns = q.querySelectorAll('.option-btn');
+  btns.forEach(function(btn) {
+    btn.disabled = true;
+    var letter = btn.textContent.trim().charAt(0);
+    if (letter === correct) btn.classList.add('correct');
+    else if (letter === chosen) btn.classList.add('wrong');
+  });
+  var fb = document.getElementById('fb' + qNum);
+  var isCorrect = chosen === correct;
+  fb.textContent = isCorrect ? feedbackText[qNum].ok : feedbackText[qNum].bad;
+  fb.className = 'feedback show ' + (isCorrect ? 'ok' : 'bad');
+}
+
+function submitQuiz() {
+  // Auto-answer any unanswered (mark wrong)
+  for (var i = 1; i <= 10; i++) {
+    if (answers[i] === undefined) answers[i] = '_';
+  }
+  var score = 0;
+  for (var j = 1; j <= 10; j++) {
+    if (answers[j] === correctAnswers[j]) score++;
+  }
+  document.getElementById('quiz-submit-btn').style.display = 'none';
+  var disp = document.getElementById('quiz-score-display');
+  disp.style.display = 'block';
+  document.getElementById('score-num').textContent = score;
+
+  var label = '';
+  if (score === 10) label = "Mukammal! A\'lo baho! / Отлично! Высший балл!";
+  else if (score >= 8) label = "Ajoyib natija! / Замечательный результат!";
+  else if (score >= 6) label = "Yaxshi! Biroz ko'proq mashq qiling. / Хорошо! Немного больше практики.";
+  else label = "Darslarga qaytib takrorlang. / Вернитесь к урокам для повторения.";
+  document.getElementById('score-label').textContent = label;
+
+  // Save score
+  try { localStorage.setItem('quran_quiz_score', score); } catch(e) {}
+
+  // Mark lesson 10 complete
+  try {
+    var c = JSON.parse(localStorage.getItem('quran_completed') || '[]');
+    if (!c.includes(10)) { c.push(10); localStorage.setItem('quran_completed', JSON.stringify(c)); }
+  } catch(e) {}
+}
+
+function retakeQuiz() {
+  answers = {};
+  document.getElementById('quiz-score-display').style.display = 'none';
+  document.getElementById('quiz-submit-btn').style.display = 'inline-block';
+  for (var i = 1; i <= 10; i++) {
+    var q = document.getElementById('q' + i);
+    var btns = q.querySelectorAll('.option-btn');
+    btns.forEach(function(btn) {
+      btn.disabled = false;
+      btn.classList.remove('correct', 'wrong');
+    });
+    var fb = document.getElementById('fb' + i);
+    fb.className = 'feedback';
+    fb.textContent = '';
+  }
+}
+</script>
+
+</body>
+</html>
